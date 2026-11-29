@@ -6,5 +6,9 @@ def ft_print_days(days):
 
 def ft_count_harvest_recursive():
     days = int(input("Days until harvest: "))
+    if days < 0:
+        print("BAD NEGATIVE VALUE")
+        return
+
     ft_print_days(days)
     print("Harvest time!")
