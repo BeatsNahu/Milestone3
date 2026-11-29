@@ -47,9 +47,14 @@ class Flower(Plant):
         self._color = color
         self._is_bloomed: bool = False
 
-    def bloom():
-
-
+    def bloom(self, notify: bool = True) -> None:
+        if notify == False:
+            print(f"{self.name} has not bloomed yet")
+            print("[asking the rose to bloom]")
+        else:
+            print("Rose is blooming beautifully!")
+            print()
+        
     def show(self) -> None:
         super().show()
         print(f"Color: {self._color}")
@@ -61,7 +66,13 @@ class Tree(Plant):
         super().__init__(name, height, age)
         self._trunk_diameter = trunk_diameter
 
-    def produce_shade():
+    def produce_shade(self) -> None:
+        print("[asking the oak to produce shade]")
+        print(f"Tree {self.name}", end="")
+        print(f"now produces a shade of ", end="")
+        print(f"{round(super()._get_height, 1)}cm ", end="")
+        print(f"long and {round(selt._trunk_diameter, 1)}cm wide.")
+        print()
 
     def show(self) -> None:
         super().show()
@@ -75,7 +86,7 @@ class Vegetable(Plant):
         self._harvest_season = harvest_season
         self._nutritional_value = 0
 
-    def show(self) -> None>:
+    def show(self) -> None:
         super().show()
         print(f"Haverst season: {self._harvest_season}")
         print(f"Nutritional value: {self._nutritional_value}")
@@ -84,7 +95,11 @@ class Vegetable(Plant):
 def main():
     print("=== Garden Plant Types ===")
     print("=== Flower")
-    flower = 
+    flower = flower("Rose", 15.0, 10)
+    flower.show()
+    flower.bloom(False)
+    flower.show()
+    flower.bloom()
 
     print("=== Tree")
 
