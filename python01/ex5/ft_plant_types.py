@@ -67,10 +67,12 @@ class Tree(Plant):
         self._trunk_diameter = trunk_diameter
 
     def produce_shade(self) -> None:
-        print(f"Tree {self.name} ", end="")
-        print("now produces a shade of ", end="")
-        print(f"{round(self.get_height(), 1)}cm ", end="")
-        print(f"long and {round(self._trunk_diameter, 1)}cm wide.")
+        print(
+            f"Tree {self.name} ", end=""
+            "now produces a shade of "
+            f"{round(self.get_height(), 1)}cm "
+            f"long and {round(self._trunk_diameter, 1)}cm wide."
+        )
         print()
 
     def show(self) -> None:
@@ -103,8 +105,8 @@ def main() -> None:
     print("=== Flower")
     flower = Flower("Rose", 15.0, 10, "red")
     flower.show()
-    flower.bloom()
     print(f"[asking the {flower.name} to bloom]")
+    flower.bloom()
     flower.show()
 
     print("=== Tree")
