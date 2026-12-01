@@ -55,7 +55,6 @@ class Flower(Plant):
         print(f" Color: {self._color}")
         if self._is_bloomed:
             print(f" {self.name} is blooming beautifully!")
-            print()
         else:
             print(f" {self.name} has not bloomed yet")
 
@@ -73,7 +72,6 @@ class Tree(Plant):
             f"{round(self.get_height(), 1)}cm "
             f"long and {round(self._trunk_diameter, 1)}cm wide."
         )
-        print()
 
     def show(self) -> None:
         super().show()
@@ -108,12 +106,14 @@ def main() -> None:
     print(f"[asking the {flower.name} to bloom]")
     flower.bloom()
     flower.show()
+    print()
 
     print("=== Tree")
     tree = Tree("Oak", 200.0, 365, 5.0)
     tree.show()
     print(f"[asking the {tree.name} to produce shade]")
     tree.produce_shade()
+    print()
 
     print("=== Vegetable")
     vegetable = Vegetable("Tomato", 5.0, 10, "April")

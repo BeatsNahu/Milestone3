@@ -1,7 +1,7 @@
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self._height = 0
+        self._height = 0.0
         self.set_height(height, False)
         self._age = 0
         self.set_age(age, False)
