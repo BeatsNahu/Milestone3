@@ -1,48 +1,32 @@
 def input_temperature(temp_str: str) -> int:
-    if int(temp_str) >= 0 and int(temp_str) <= 40:
-        temp_int = int(temp_str)
+    temp_int = int(temp_str)
+    if temp_int < 0:
+        raise ValueError(f"{temp_int}°C is too cold for plants (min 0°C)")
+    elif temp_int > 40:
+        raise ValueError(f"{temp_int}°C is too hot for plants (max 40°C)")
+    else:
         return temp_int
-    else:
-        raise InvalidTemperature(temp_str)
 
 
-def test_temperature(temp_str: str) -> None:
-    try:
-        result = input_temperature(temp_str)
-    except ValueError:
-        print("Caught input_temperature error: "
-              "invalid literal for int() with base 10: "
-              f"'{temp_str}'"
-              )
-    else:
-        print(f"Temperature is now {result}°C")
+def test_temperature() -> None:
+    cases = ("25", "abc", "100", "-50")
+    for temp_str in cases:
+        print(f"Input data is '{temp_str}'")
+        try:
+            result = input_temperature(temp_str)
+        except ValueError as err:
+            print(f"Caught input_temperature error: {err}")
+        else:
+            print(f"Temperature is now {result}°C")
+        print()
+    print("All tests completed - program didn't crash!")
 
 
 def main() -> None:
     print("=== Garden Temperature Checker ===")
     print()
 
-    temp_str = "25"
-    print(f"Input data is '{temp_str}'")
-    test_temperature(temp_str)
-    print()
-
-    temp_str = "abc"
-    print(f"Input data is '{temp_str}'")
-    test_temperature(temp_str)
-    print()
-
-    temp_str = "100"
-    print(f"Input data is '{temp_str}'")
-    test_temperature(temp_str)
-    print()
-
-    temp_str = "-50"
-    print(f"Input data is '{temp_str}'")
-    test_temperature(temp_str)
-    print()
-
-    print("All tests completed - program didn't crash!")
+    test_temperature()
 
 
 if __name__ == "__main__":

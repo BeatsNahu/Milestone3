@@ -4,25 +4,17 @@ def input_temperature(temp_str: str) -> int:
 
 
 def test_temperature() -> None:
-    temp_str = "25"
-    print(f"Input data is '{temp_str}'")
-    try:
-        result = input_temperature(temp_str)
-    except ValueError as err:
-        print(f"Caught input_temperature error: {err}")
-    else:
-        print(f"Temperature is now {result}°C")
-    print()
-
-    temp_str = "abc"
-    print(f"Input data is '{temp_str}'")
-    try:
-        result = input_temperature(temp_str)
-    except ValueError as err:
-        print(f"Caught input_temperature error: {err}")
-    else:
-        print(f"Temperature is now {result}°C")
-    print()
+    cases = ("25", "abc")
+    for temp_str in cases:
+        print(f"Input data is '{temp_str}'")
+        try:
+            result = input_temperature(temp_str)
+        except ValueError as err:
+            print(f"Caught input_temperature error: {err}")
+        else:
+            print(f"Temperature is now {result}°C")
+        print()
+    print("All tests completed - program didn't crash!")
 
 
 def main() -> None:
@@ -30,8 +22,6 @@ def main() -> None:
     print()
 
     test_temperature()
-
-    print("All tests completed - program didn't crash!")
 
 
 if __name__ == "__main__":
