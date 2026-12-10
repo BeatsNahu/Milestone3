@@ -42,11 +42,14 @@ def test_custom_errors() -> None:
     print()
 
     print("Testing catching all garden errors...")
-    for action in (check_plant, check_water):
-        try:
-            action()
-        except GardenError as err:
-            print(f"Caught GardenError: {err}")
+    try:
+        check_plant()
+    except GardenError as err:
+        print(f"Caught GardenError: {err}")
+    try:
+        check_water()
+    except GardenError as err:
+        print(f"Caught GardenError: {err}")
     print()
     print("All custom error types work correctly!")
 

@@ -12,8 +12,8 @@ def garden_operations(operation_number: int) -> None:
 
 
 def test_error_types() -> None:
-    cases = (0, 1, 2, 3, 4)
-    for operation_number in cases:
+    operation_number = 0
+    while operation_number <= 4:
         try:
             print(f"Testing operation {operation_number}...")
             garden_operations(operation_number)
@@ -28,6 +28,7 @@ def test_error_types() -> None:
         else:
             print("Operation completed successfully")
             print()
+        operation_number += 1
     print("All error types tested successfully!")
 
 
